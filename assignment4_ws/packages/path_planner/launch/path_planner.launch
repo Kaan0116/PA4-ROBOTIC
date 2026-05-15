@@ -1,0 +1,14 @@
+<launch>
+  <arg name="veh" default="$(env VEHICLE_NAME)" />
+
+  <node
+    pkg="path_planner"
+    type="path_planner_node.py"
+    name="path_planner_node"
+    output="screen"
+    required="true">
+
+    <!-- Load all parameters from YAML – edit params.yaml to change A, B, obstacle -->
+    <rosparam file="$(find path_planner)/config/params.yaml" command="load" />
+  </node>
+</launch>

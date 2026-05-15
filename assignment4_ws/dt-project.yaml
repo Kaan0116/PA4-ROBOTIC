@@ -1,0 +1,6 @@
+format_version: 4
+name: assignment4_path_planner
+description: "AIN 453 Assignment 4 – A* + DWA + ToF"
+version: "1.0"
+type: template-ros
+base_image: dt-ros-commons

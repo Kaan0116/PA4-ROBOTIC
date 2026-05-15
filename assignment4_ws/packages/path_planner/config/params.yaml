@@ -1,0 +1,65 @@
+# =============================================================
+#  Assignment 4 – Parameter File
+#  Hoca'nın verdiği A, B ve obstacle koordinatlarını buraya gir.
+#  Kod değişmez, sadece bu dosya güncellenir.
+# =============================================================
+
+# ── Map ────────────────────────────────────────────────────────
+map_width:      1.5     # metres
+map_height:     1.5     # metres
+map_resolution: 0.05    # metres / cell  →  30 × 30 grid
+
+# ── Start (A) and Goal (B) in world frame ──────────────────────
+# Robot'u mat'in sol-alt köşesine koy → (0,0) orası.
+# Hoca koordinat verince buraya yaz.
+start_x: 0.15
+start_y: 0.15
+goal_x:  1.35
+goal_y:  1.35
+
+# ── Obstacle modu ──────────────────────────────────────────────
+# false → Task 5 / bonus: konum bilinmiyor, ToF ile tespit edilir  ← ŞU AN AKTİF
+# true  → Task 3          : konum biliniyor, aşağıdaki coords kullanılır
+use_known_obstacle: false
+
+# Sadece use_known_obstacle: true iken kullanılır
+# (Task 3 için hoca koordinat verince doldur)
+obstacle_x:      0.75
+obstacle_y:      0.75
+obstacle_radius: 0.08   # obstacle'ın fiziksel yarıçapı (m)
+
+# ── Robot geometry ─────────────────────────────────────────────
+robot_radius:    0.10   # Duckiebot ~10 cm
+safety_margin:   0.05   # extra clearance (inflation = robot_radius + safety_margin)
+wheel_baseline:  0.102  # tekerlekler arası mesafe (m)
+max_wheel_speed: 0.40   # wheel_cmd = 1.0 → bu hız (m/s)
+
+# ── DWA ────────────────────────────────────────────────────────
+dwa_max_speed:    0.30   # m/s
+dwa_min_speed:    0.00
+dwa_max_omega:    2.00   # rad/s
+dwa_max_accel:    0.50   # m/s²  (hız artış sınırı)
+dwa_max_d_omega:  1.50   # rad/s² (omega artış sınırı)
+dwa_dt:           0.10   # rollout adım süresi (s)
+dwa_horizon:      2.00   # toplam ufuk (s)  → steps = horizon/dt = 20 adım
+dwa_v_samples:    10     # hız ekseni örnekleme
+dwa_omega_samples: 20    # açısal hız ekseni örnekleme  → 200 traj/döngü
+
+# DWA cost ağırlıkları — artırırsan o terimi daha çok önemser
+dwa_dist_to_goal_gain: 2.0   # hedefe uzaklık
+dwa_path_dist_gain:    1.5   # global path'e uzaklık
+dwa_obstacle_gain:     3.0   # obstacle'a yakınlık cezası
+dwa_speed_cost_gain:   0.5   # ileri hız ödülü
+
+# ── Path following ─────────────────────────────────────────────
+waypoint_tolerance: 0.12  # bu kadar yaklaşınca sonraki waypoint'e geç (m)
+goal_tolerance:     0.10  # hedef sayılır (m)
+
+# ── ToF sensor (Bonus – zorunlu) ───────────────────────────────
+tof_detection_range:      0.50   # bu mesafeden yakın okuma → obstacle var
+tof_min_valid_range:      0.05   # daha yakın = sensor noise, yoksay
+detected_obstacle_radius: 0.10   # tespit edilen obstacle'a atanan yarıçap (m)
+tof_merge_dist:           0.15   # iki okuma bu kadar yakınsa aynı obstacle sayılır
+
+# ── Control loop ───────────────────────────────────────────────
+control_rate: 10.0   # Hz
